@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#0a0b10" />
+    <title>DIGGSWORTH — deep mining</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      * {
+        -webkit-tap-highlight-color: transparent;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        height: 100dvh;
+        background: #0a0b10;
+        font-family: ui-monospace, "SF Mono", Menlo, monospace;
+        overflow: hidden;
+        overscroll-behavior: none;
+        touch-action: none;
+        position: fixed;
+        inset: 0;
+      }
+      /* NO flexbox here on purpose. Phaser's Scale.CENTER_BOTH centres the
+         canvas by writing margin-left/margin-top on it; if the parent ALSO
+         centres via flex those two stack and the canvas lands off-centre.
+         Let the scale manager own the centring — it's the one that knows the
+         post-FIT display size. */
+      #app {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        touch-action: none;
+      }
+      canvas {
+        display: block;
+        image-rendering: auto;
+        box-shadow: 0 0 60px rgba(0, 0, 0, 0.6);
+        border-radius: 6px;
+        touch-action: none;
+      }
+      /* portrait is a first-class layout now: the game boots a tall internal
+         resolution when held upright, so no rotate nag */
+    </style>
+    <script type="module" crossorigin src="./assets/index-ag-x3BCQ.js"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
+</html>
